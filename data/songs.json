@@ -6595,5 +6595,23 @@
     "pitch": "X",
     "tj_num": "90240",
     "ky_num": "XXX"
+  },
+  {
+    "id": 734,
+    "title": "ありふれた世界の果てに",
+    "artist": "YAO",
+    "composer": "DAIDAI,TAKA",
+    "pitch": "X",
+    "tj_num": "90257",
+    "ky_num": "XXX"
+  },
+  {
+    "id": 735,
+    "title": "テオ",
+    "artist": "Omoi(Feat.初音ミク)",
+    "composer": "Omoi",
+    "pitch": "X",
+    "tj_num": "90255",
+    "ky_num": "XXX"
   }
 ]

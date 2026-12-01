@@ -1,34 +1,34 @@
 {
-  "lastSyncedAt": "2026-11-26T01:03:28.513Z",
+  "lastSyncedAt": "2026-12-01T01:03:00.958Z",
   "lastSyncStatus": "success",
-  "totalSongs": 733,
+  "totalSongs": 736,
   "newlyAddedCount": 3,
   "newlyAddedSongs": [
     {
-      "id": 731,
-      "title": "スーパースターになったら",
-      "artist": "back number",
-      "composer": "清水依与吏",
+      "id": 734,
+      "title": "SODA SODA",
+      "artist": "TWS",
+      "composer": "HEON SEO,PARK BO MIN,JEON JIN,HAN JIHOON,LEE KYUNG MIN,CHOI YOUNGJAE",
       "pitch": "X",
-      "tj_num": "90244",
+      "tj_num": "90277",
       "ky_num": "XXX"
     },
     {
-      "id": 732,
-      "title": "帰ろう",
-      "artist": "藤井風",
-      "composer": "藤井風",
+      "id": 735,
+      "title": "ありふれた世界の果てに",
+      "artist": "YAO",
+      "composer": "DAIDAI,TAKA",
       "pitch": "X",
-      "tj_num": "90243",
+      "tj_num": "90257",
       "ky_num": "XXX"
     },
     {
-      "id": 733,
-      "title": "雲を抜け風下へ私だけ",
-      "artist": "ヨルシカ",
-      "composer": "N-BUNA",
+      "id": 736,
+      "title": "テオ",
+      "artist": "Omoi(Feat.初音ミク)",
+      "composer": "Omoi",
       "pitch": "X",
-      "tj_num": "90240",
+      "tj_num": "90255",
       "ky_num": "XXX"
     }
   ],
