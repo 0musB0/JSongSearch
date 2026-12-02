@@ -71,19 +71,18 @@ export function decide(cands) {
   return { ko: best[0], urls: best[1].map(y => y.url) };
 }
 
-async function main() {
-  const dry = process.argv.includes('--dry'), maxCredits = Number(process.argv.find(a => a.startsWith('--max-credits='))?.split('=')[1]) || 300;
-  const key = process.env.FIRECRAWL_API_KEY;
-  const songs = JSON.parse(fs.readFileSync('data/songs.json', 'utf8')).filter(s => s.pitch === 'X');
+// ids(Set)를 주면 그 id 곡만 검색·확정한다(신곡 한정). deadline(ms epoch) 초과 시 검색을 멈춘다. 쓴 크레딧을 반환.
+export async function fillAlt({ key, maxCredits = 300, dry = false, ids = null, deadline = Infinity } = {}) {
+  const songs = JSON.parse(fs.readFileSync('data/songs.json', 'utf8')).filter(s => s.pitch === 'X' && (!ids || ids.has(s.id)));
   const alt = fs.existsSync(ALT) ? JSON.parse(fs.readFileSync(ALT, 'utf8')) : { probe: {}, scrapes: {} };
   const todo = songs.filter(s => !alt.probe[s.id]);
   console.log(`대상 ${songs.length}곡, 새로 검색 ${todo.length}곡 (약 ${todo.length * 2} 크레딧 + 표 페이지 scrape), 상한 ${maxCredits}`);
-  if (dry) return;
+  if (dry) return 0;
   let spent = 0;
   const save = () => fs.writeFileSync(ALT, JSON.stringify(alt));
   if (todo.length && !key) throw new Error('FIRECRAWL_API_KEY 필요');
   for (const s of todo) {
-    if (spent + 2 > maxCredits) break;
+    if (spent + 2 > maxCredits || Date.now() > deadline) break;
     try {
       const web = (await fc('search', { query: `『${jpTitle(s)}』 ${artistJp(s)} 最高音 音域 カラオケ`, limit: 5 }, key))?.web || [];
       alt.probe[s.id] = { hits: web.filter(h => h?.url).map(h => ({ url: h.url, title: h.title, d: h.description })) };
@@ -92,9 +91,9 @@ async function main() {
       console.warn(`[fill-pitch-alt] search failed for id=${s.id}:`, e.message);
     }
   }
-  const urls = new Set(Object.values(alt.probe).flatMap(p => (p.hits || []).map(h => h.url)).filter(u => u && TABLE.test(u)));
+  const urls = new Set(songs.map(s => alt.probe[s.id]).filter(Boolean).flatMap(p => (p.hits || []).map(h => h.url)).filter(u => u && TABLE.test(u)));
   for (const url of urls) {
-    if (alt.scrapes[url] !== undefined || spent + 1 > maxCredits) continue;
+    if (alt.scrapes[url] !== undefined || spent + 1 > maxCredits || Date.now() > deadline) continue;
     try {
       alt.scrapes[url] = (await fc('scrape', { url, formats: ['markdown'], onlyMainContent: true }, key))?.markdown || '';
       spent += 1; save();
@@ -110,6 +109,12 @@ async function main() {
   }
   fs.writeFileSync(FILL, JSON.stringify(fill, null, 2));
   console.log(`다른 출처로 확정 ${n}곡, 사용 크레딧 ${spent}. 이어서 node scripts/fill-pitch.mjs 로 반영하세요.`);
+  return spent;
+}
+
+async function main() {
+  const arg = n => process.argv.find(a => a.startsWith('--' + n + '='))?.split('=')[1];
+  await fillAlt({ key: process.env.FIRECRAWL_API_KEY, maxCredits: Number(arg('max-credits')) || 300, dry: process.argv.includes('--dry'), ids: arg('ids') ? new Set(arg('ids').split(',').map(Number)) : null });
 }
 
 if (process.argv[1]?.endsWith('fill-pitch-alt.mjs')) main().catch(e => { console.error(e.message); process.exit(1); });

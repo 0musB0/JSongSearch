@@ -1,7 +1,7 @@
 # 최고음 X 곡 채우기 보고서
 
-- 채움 누계(캐시 found): 38곡
-- 여전히 X: 61곡 (출처에서 못 찾음·불확실·상한 초과)
+- 채움 누계(캐시 found): 39곡
+- 여전히 X: 259곡 (출처에서 못 찾음·불확실·상한 초과)
 - 규칙: 메인 보컬 멜로디 최고음만, 진성·가성 중 높은 쪽, vocal-range.com 확인값 또는 서로 다른 신뢰 출처 2곳 이상 일치값(사람이 정리한 출처 포함)만
 
 ## 근거 출처
@@ -46,3 +46,4 @@
 | 526 | ODD FUTURE | 3옥 도 | https://vocal-range.com/archives/post-7541.html |
 | 527 | 멜리사 (メリッサ) | 2옥 라 | https://vocal-range.com/archives/post-15609.html https://w.atwiki.jp/saikouon_dokoda/pages/274.html |
 | 530 | 혼자의 밤 (ヒトリノ夜) | 2옥 라 | https://stepupkaraoke.com/song-introduction/p-graffiti/hitorino-yoru https://vocal-range.com/archives/23008861.html https://w.atwiki.jp/saikouon_dokoda/pages/274.html https://utakey.jp/songs/1278/ |
+| 734 | ありふれた世界の果てに | 3옥 도# | https://vocal-range.com/archives/post-19008.html |

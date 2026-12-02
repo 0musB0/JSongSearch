@@ -38,11 +38,12 @@ export function titleMatches(h, jp, artist) {
 // 음역 요약 문장(「の音域についてですが、【地声最高音】…」) 이후만 파싱해 본문 중간 언급에 속지 않는다.
 const rangeOf = text => { const i = text.indexOf('の音域についてですが'); return parseRange(i < 0 ? text : text.slice(i)); };
 
-export async function fillPitch({ key, maxCredits = 300, dry = false, retry = false } = {}) {
+// ids(Set)를 주면 그 id 곡만 조회·반영한다(신곡 한정). 없으면 기존처럼 모든 X 곡. deadline(ms epoch) 초과 시 조회를 멈추고 지금까지 결과만 반영.
+export async function fillPitch({ key, maxCredits = 300, dry = false, retry = false, ids = null, deadline = Infinity } = {}) {
   const songs = JSON.parse(fs.readFileSync('data/songs.json', 'utf8'));
   const prevCount = songs.length;
   const cache = fs.existsSync(CACHE) ? JSON.parse(fs.readFileSync(CACHE, 'utf8')) : {};
-  const targets = songs.filter(s => s.pitch === 'X');
+  const targets = songs.filter(s => s.pitch === 'X' && (!ids || ids.has(s.id)));
   const todo = targets.filter(s => !cache[s.id] || cache[s.id].status === 'error' || (retry && cache[s.id].status === 'not-found'));
   const budget = Math.min(todo.length, Math.floor(maxCredits / CREDITS_PER_SONG));
   console.log(`대상 ${targets.length}곡, 조회 필요 ${todo.length}곡, 예상 ${todo.length * CREDITS_PER_SONG} 크레딧 (상한 ${maxCredits} → 최대 ${budget}곡)`);
@@ -50,6 +51,7 @@ export async function fillPitch({ key, maxCredits = 300, dry = false, retry = fa
   if (budget && !key) throw new Error('FIRECRAWL_API_KEY 필요');
 
   for (const s of todo.slice(0, budget)) {
+    if (Date.now() > deadline) break;
     const jp = jpTitle(s);
     try {
       const hits = await search(`site:vocal-range.com 『${jp}』(${stripArtistParens(s.artist)}) 音域`, key);
@@ -65,7 +67,7 @@ export async function fillPitch({ key, maxCredits = 300, dry = false, retry = fa
   }
 
   let filled = 0;
-  for (const s of songs) if (s.pitch === 'X' && cache[s.id]?.status === 'found') { s.pitch = cache[s.id].peak; filled++; }
+  for (const s of songs) if (s.pitch === 'X' && (!ids || ids.has(s.id)) && cache[s.id]?.status === 'found') { s.pitch = cache[s.id].peak; filled++; }
   writeSongsAtomicallySync('data/songs.json', songs, prevCount);
 
   const rows = Object.entries(cache).filter(([, v]) => v.status === 'found');
@@ -82,6 +84,6 @@ export async function fillPitch({ key, maxCredits = 300, dry = false, retry = fa
 
 if (process.argv[1]?.endsWith('fill-pitch.mjs')) {
   const arg = n => process.argv.find(a => a.startsWith(`--${n}=`))?.split('=')[1];
-  fillPitch({ key: process.env.FIRECRAWL_API_KEY, maxCredits: Number(arg('max-credits')) || 300, dry: process.argv.includes('--dry'), retry: process.argv.includes('--retry') })
+  fillPitch({ key: process.env.FIRECRAWL_API_KEY, maxCredits: Number(arg('max-credits')) || 300, ids: arg('ids') ? new Set(arg('ids').split(',').map(Number)) : null, dry: process.argv.includes('--dry'), retry: process.argv.includes('--retry') })
     .catch(e => { console.error(e.message); process.exit(1); });
 }

@@ -34,9 +34,9 @@ api/songs.js               곡 목록 및 동기화 메타 반환 서버리스 �
 api/cron-sync.js           레거시 크론 엔드포인트 (서버리스 읽기 전용 FS 보호를 위해 501 비활성화)
 scripts/dev-server.mjs     로컬 개발용 HTTP 서버 (정적 파일 화이트리스트 + API 모킹)
 scripts/verify.mjs         data/songs.json 7필드 스키마·중복·pitch 검증 및 원자적 저장 유틸
-scripts/sync-namuwiki.mjs  TJ Media 및 나무위키 신곡 동기화 스크립트
+scripts/sync-namuwiki.mjs  TJ Media 및 나무위키 신곡 동기화 스크립트 (끝에 신곡에만 pitch 자동 채움: --no-pitch, --pitch-max-credits=N)
 scripts/parse-namuwiki.mjs 레거시 나무위키 마크다운 파싱 유틸리티 (npm scripts 노출 제거)
-scripts/fill-pitch.mjs      pitch X 곡 최고음 조회·채우기 (Firecrawl, 캐시·상한, --retry)
+scripts/fill-pitch.mjs      pitch X 곡 최고음 조회·채우기 (Firecrawl, 캐시·상한, --retry, --ids=1,2 로 해당 id만; fillPitch 내보냄)
 scripts/fill-pitch-alt.mjs  vocal-range.com 에 없는 X 곡을 다른 신뢰 출처(2곳 이상 일치)로 판정해 캐시에 기록
 scripts/audit-pitch.mjs     기존 pitch 와 vocal-range.com 대조 (수정 안 함)
 scripts/tj/apply.mjs        TJ 번호 수정 및 신곡 일괄 반영 스크립트 (fixnums.json·newsongs.json 기반)
@@ -74,3 +74,4 @@ data/songs.json 스키마: id, title, artist, composer, pitch, tj_num, ky_num (�
 - 신곡 동기화(`npm run sync`) 직후 순서대로 실행: `node scripts/fill-pitch.mjs`(vocal-range.com, 곡당 약 2크레딧) → `node scripts/fill-pitch-alt.mjs`(못 찾은 곡을 다른 출처로, 곡당 약 2크레딧+표 페이지 1크레딧) → `node scripts/fill-pitch.mjs`(반영·보고서). 시작 시 예상 크레딧 출력, `--max-credits=N` 상한, 결과 캐시 docs/pitch-fill-cache.json·docs/pitch-alt-cache.json(재실행 시 크레딧 0).
 - 다른 출처 채택 규칙: 서로 다른 사이트 2곳 이상이 같은 값이고 사람이 정리한 출처(atwiki 音域データ, vocal-range.com, music-key.com, karaoto.net, stepupkaraoke 등) 1곳 이상 포함. utakey.jp·keytube.net(자동 분석)만으로는 채택 안 함. 사람이 정리한 출처가 더 높은 값을 주면 X 유지. 근거 URL은 docs/pitch-fill-report.md 에 곡마다 남는다.
 - 불확실하면 X 유지(추측 금지).
+- sync 신곡 자동 채우기(MUS2-284): sync 가 새로 추가한 곡 id 에만 fill-pitch → fill-pitch-alt → fill-pitch 를 이어 실행. 기존 곡 pitch 는 변경 금지. 크레딧 상한 min(신곡수×3, 150), 시간 상한 5분, FIRECRAWL_API_KEY 없음·오류여도 sync 는 성공하고 X 유지. Vercel 은 cron 제거·읽기 전용 FS 라 로컬 npm run sync 에서만 동작.
