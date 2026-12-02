@@ -289,6 +289,32 @@ function normalizeRows(rows, startingId) {
   });
 }
 
+/**
+ * 이번 실행의 신곡에만 최고음(pitch)을 자동 채운다. 기존 곡은 건드리지 않는다.
+ * FIRECRAWL_API_KEY 없음·오류·시간 초과여도 sync 는 실패시키지 않고 pitch X 를 유지한다.
+ * 크레딧 상한: min(신곡 수 × 3, --pitch-max-credits(기본 150)). 끄기: --no-pitch. 시간 상한 5분.
+ */
+async function fillNewSongPitch(newSongs) {
+  if (!newSongs.length || args.includes('--no-pitch')) return;
+  const key = process.env.FIRECRAWL_API_KEY;
+  if (!key) { console.log('[Pitch] FIRECRAWL_API_KEY 없음 - 신곡 pitch 는 X 로 둡니다.'); return; }
+  const cap = Number(args.find(a => a.startsWith('--pitch-max-credits='))?.split('=')[1]) || 150;
+  const maxCredits = Math.min(newSongs.length * 3, cap);
+  const ids = new Set(newSongs.map(s => s.id));
+  const deadline = Date.now() + 5 * 60 * 1000;
+  try {
+    const { fillPitch } = await import('./fill-pitch.mjs');
+    const { fillAlt } = await import('./fill-pitch-alt.mjs');
+    console.log(`[Pitch] 신곡 ${ids.size}곡 최고음 조회 (크레딧 상한 ${maxCredits})`);
+    await fillPitch({ key, maxCredits, ids, deadline });
+    await fillAlt({ key, maxCredits, ids, deadline });
+    await fillPitch({ key, maxCredits: 0, ids, deadline });
+    const songs = JSON.parse(await fs.readFile(SONGS_FILE, 'utf8'));
+    for (const n of newSongs) { const s = songs.find(x => x.id === n.id); if (s) n.pitch = s.pitch; }
+  } catch (e) {
+    console.warn('[Pitch] 자동 채우기 실패 - 남은 곡은 X 유지:', e.message);
+  }
+}
 export async function runSync() {
   console.log('====================================================');
   console.log('🎤 Starting Namuwiki Japanese Karaoke Daily Sync');
@@ -371,6 +397,8 @@ export async function runSync() {
   } else {
     console.log('[Headroom Diff] All songs are up to date! Zero LLM tokens wasted.');
   }
+
+  if (!isDryRun) await fillNewSongPitch(newlyAddedSongs);
 
   const crawlFailed = namuRows.length === 0 && liveTjRows.length === 0;
   if (crawlFailed) {
