@@ -6649,5 +6649,32 @@
     "pitch": "X",
     "tj_num": "90277",
     "ky_num": "XXX"
+  },
+  {
+    "id": 740,
+    "title": "オーバーライド",
+    "artist": "吉田夜世(Feat.重音テト)",
+    "composer": "吉田夜世",
+    "pitch": "3옥 도#",
+    "tj_num": "90280",
+    "ky_num": "XXX"
+  },
+  {
+    "id": 741,
+    "title": "抜錨",
+    "artist": "ナナホシ管弦楽団(Feat.巡音ルカ)",
+    "composer": "岩見陸",
+    "pitch": "3옥 라#",
+    "tj_num": "90279",
+    "ky_num": "XXX"
+  },
+  {
+    "id": 742,
+    "title": "日曜日のラブレター",
+    "artist": "Official髭男dism",
+    "composer": "藤原聡",
+    "pitch": "3옥 도",
+    "tj_num": "90226",
+    "ky_num": "XXX"
   }
 ]

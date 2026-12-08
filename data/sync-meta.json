@@ -1,43 +1,34 @@
 {
-  "lastSyncedAt": "2026-12-03T01:03:25.834Z",
+  "lastSyncedAt": "2026-12-08T01:03:20.715Z",
   "lastSyncStatus": "success",
-  "totalSongs": 739,
-  "newlyAddedCount": 4,
+  "totalSongs": 742,
+  "newlyAddedCount": 3,
   "newlyAddedSongs": [
     {
-      "id": 736,
-      "title": "なんでもないよ、",
-      "artist": "マカロニえんぴつ",
-      "composer": "はっとり",
-      "pitch": "2옥 라",
-      "tj_num": "90262",
-      "ky_num": "XXX"
-    },
-    {
-      "id": 737,
-      "title": "咲き誇れ(テレビ小説 'ブラッサム' OST)",
-      "artist": "YOASOBI",
-      "composer": "AYASE",
-      "pitch": "3옥 파#",
-      "tj_num": "90261",
-      "ky_num": "XXX"
-    },
-    {
-      "id": 738,
-      "title": "グリズリーに 襲われたら♡",
-      "artist": "神宿",
-      "composer": "清竜人",
+      "id": 740,
+      "title": "オーバーライド",
+      "artist": "吉田夜世(Feat.重音テト)",
+      "composer": "吉田夜世",
       "pitch": "X",
-      "tj_num": "90260",
+      "tj_num": "90280",
       "ky_num": "XXX"
     },
     {
-      "id": 739,
-      "title": "SODA SODA",
-      "artist": "TWS",
-      "composer": "HEON SEO,PARK BO MIN,JEON JIN,HAN JIHOON,LEE KYUNG MIN,CHOI YOUNGJAE",
+      "id": 741,
+      "title": "抜錨",
+      "artist": "ナナホシ管弦楽団(Feat.巡音ルカ)",
+      "composer": "岩見陸",
       "pitch": "X",
-      "tj_num": "90277",
+      "tj_num": "90279",
+      "ky_num": "XXX"
+    },
+    {
+      "id": 742,
+      "title": "️日曜日のラブレター",
+      "artist": "️Official髭男dism",
+      "composer": "藤原聡",
+      "pitch": "X",
+      "tj_num": "90226",
       "ky_num": "XXX"
     }
   ],
