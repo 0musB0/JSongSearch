@@ -6676,5 +6676,23 @@
     "pitch": "3옥 도",
     "tj_num": "90226",
     "ky_num": "XXX"
+  },
+  {
+    "id": 743,
+    "title": "ア・ポステリオリ",
+    "artist": "Mrs. GREEN APPLE",
+    "composer": "大森元貴",
+    "pitch": "X",
+    "tj_num": "90282",
+    "ky_num": "XXX"
+  },
+  {
+    "id": 744,
+    "title": "煙とブルー",
+    "artist": "ネクライトーキー",
+    "composer": "朝日",
+    "pitch": "3옥 미",
+    "tj_num": "90281",
+    "ky_num": "XXX"
   }
 ]

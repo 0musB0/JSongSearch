@@ -1,34 +1,25 @@
 {
-  "lastSyncedAt": "2026-12-08T01:03:20.715Z",
+  "lastSyncedAt": "2026-12-10T01:03:38.182Z",
   "lastSyncStatus": "success",
-  "totalSongs": 742,
-  "newlyAddedCount": 3,
+  "totalSongs": 744,
+  "newlyAddedCount": 2,
   "newlyAddedSongs": [
     {
-      "id": 740,
-      "title": "オーバーライド",
-      "artist": "吉田夜世(Feat.重音テト)",
-      "composer": "吉田夜世",
+      "id": 743,
+      "title": "ア・ポステリオリ",
+      "artist": "Mrs. GREEN APPLE",
+      "composer": "大森元貴",
       "pitch": "X",
-      "tj_num": "90280",
+      "tj_num": "90282",
       "ky_num": "XXX"
     },
     {
-      "id": 741,
-      "title": "抜錨",
-      "artist": "ナナホシ管弦楽団(Feat.巡音ルカ)",
-      "composer": "岩見陸",
-      "pitch": "X",
-      "tj_num": "90279",
-      "ky_num": "XXX"
-    },
-    {
-      "id": 742,
-      "title": "️日曜日のラブレター",
-      "artist": "️Official髭男dism",
-      "composer": "藤原聡",
-      "pitch": "X",
-      "tj_num": "90226",
+      "id": 744,
+      "title": "煙とブルー",
+      "artist": "ネクライトーキー",
+      "composer": "朝日",
+      "pitch": "3옥 미",
+      "tj_num": "90281",
       "ky_num": "XXX"
     }
   ],
