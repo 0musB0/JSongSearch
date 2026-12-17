@@ -1,25 +1,34 @@
 {
-  "lastSyncedAt": "2026-12-10T01:03:38.182Z",
+  "lastSyncedAt": "2026-12-17T01:03:21.087Z",
   "lastSyncStatus": "success",
-  "totalSongs": 744,
-  "newlyAddedCount": 2,
+  "totalSongs": 747,
+  "newlyAddedCount": 3,
   "newlyAddedSongs": [
     {
-      "id": 743,
-      "title": "ア・ポステリオリ",
-      "artist": "Mrs. GREEN APPLE",
-      "composer": "大森元貴",
-      "pitch": "X",
-      "tj_num": "90282",
+      "id": 745,
+      "title": "シェードの埃は延長",
+      "artist": "ずっと真夜中でいいのに。",
+      "composer": "ACAね",
+      "pitch": "3옥 파",
+      "tj_num": "90273",
       "ky_num": "XXX"
     },
     {
-      "id": 744,
-      "title": "煙とブルー",
-      "artist": "ネクライトーキー",
-      "composer": "朝日",
-      "pitch": "3옥 미",
-      "tj_num": "90281",
+      "id": 746,
+      "title": "島のうた (セイレーンver.)('映画ちいかわ 人魚の島のひみつ' OST)",
+      "artist": "セイレーン(CV:鈴木みのり),人魚(CV:大木咲絵子),人魚(CV:七瀬彩夏)",
+      "composer": "上水樽力,トクマルシューゴ",
+      "pitch": "X",
+      "tj_num": "90268",
+      "ky_num": "XXX"
+    },
+    {
+      "id": 747,
+      "title": "Boom Boom Boom",
+      "artist": "BOYNEXTDOOR",
+      "composer": "RICK BRIDGES,SANG HYEOK CHOI,DEEVAN,LEE EUI CHUL,STEVEN,MIN SEOK SEO",
+      "pitch": "X",
+      "tj_num": "90267",
       "ky_num": "XXX"
     }
   ],
