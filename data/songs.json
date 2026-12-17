@@ -6694,5 +6694,32 @@
     "pitch": "3옥 미",
     "tj_num": "90281",
     "ky_num": "XXX"
+  },
+  {
+    "id": 745,
+    "title": "シェードの埃は延長",
+    "artist": "ずっと真夜中でいいのに。",
+    "composer": "ACAね",
+    "pitch": "3옥 파",
+    "tj_num": "90273",
+    "ky_num": "XXX"
+  },
+  {
+    "id": 746,
+    "title": "島のうた (セイレーンver.)('映画ちいかわ 人魚の島のひみつ' OST)",
+    "artist": "セイレーン(CV:鈴木みのり),人魚(CV:大木咲絵子),人魚(CV:七瀬彩夏)",
+    "composer": "上水樽力,トクマルシューゴ",
+    "pitch": "X",
+    "tj_num": "90268",
+    "ky_num": "XXX"
+  },
+  {
+    "id": 747,
+    "title": "Boom Boom Boom",
+    "artist": "BOYNEXTDOOR",
+    "composer": "RICK BRIDGES,SANG HYEOK CHOI,DEEVAN,LEE EUI CHUL,STEVEN,MIN SEOK SEO",
+    "pitch": "X",
+    "tj_num": "90267",
+    "ky_num": "XXX"
   }
 ]
