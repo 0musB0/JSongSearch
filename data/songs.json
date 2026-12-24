@@ -6748,5 +6748,32 @@
     "pitch": "3옥 미",
     "tj_num": "90274",
     "ky_num": "XXX"
+  },
+  {
+    "id": 751,
+    "title": "クリスマスイブ",
+    "artist": "優里",
+    "composer": "優里",
+    "pitch": "2옥 라#",
+    "tj_num": "90285",
+    "ky_num": "XXX"
+  },
+  {
+    "id": 752,
+    "title": "恋の前ならえ",
+    "artist": "Official髭男dism",
+    "composer": "藤原聡",
+    "pitch": "3옥 레",
+    "tj_num": "90283",
+    "ky_num": "XXX"
+  },
+  {
+    "id": 753,
+    "title": "怪盗",
+    "artist": "back number",
+    "composer": "清水依与吏",
+    "pitch": "2옥 시",
+    "tj_num": "90249",
+    "ky_num": "XXX"
   }
 ]
