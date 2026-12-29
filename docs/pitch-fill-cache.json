@@ -786,5 +786,32 @@
     "peak": "2옥 시",
     "url": "https://vocal-range.com/archives/post-4785.html",
     "status": "found"
+  },
+  "754": {
+    "title": "バブル - Bubble",
+    "peak": "3옥 도#",
+    "sources": [
+      "https://atwiki.jp/",
+      "https://syosetu.com/"
+    ],
+    "status": "found"
+  },
+  "755": {
+    "title": "君が飛び降りるのなら",
+    "peak": "3옥 솔",
+    "sources": [
+      "https://atwiki.jp/",
+      "https://entertainment-holic.com/"
+    ],
+    "status": "found"
+  },
+  "756": {
+    "title": "できっこないを やらなくちゃ(日産自動車 'セレナ' CM)",
+    "peak": "2옥 시",
+    "sources": [
+      "https://vocal-range.com/",
+      "https://atwiki.jp/"
+    ],
+    "status": "found"
   }
 }

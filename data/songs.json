@@ -6775,5 +6775,32 @@
     "pitch": "2옥 시",
     "tj_num": "90249",
     "ky_num": "XXX"
+  },
+  {
+    "id": 754,
+    "title": "バブル - Bubble",
+    "artist": "tuki.",
+    "composer": "TUKI.",
+    "pitch": "3옥 도#",
+    "tj_num": "90293",
+    "ky_num": "XXX"
+  },
+  {
+    "id": 755,
+    "title": "君が飛び降りるのなら",
+    "artist": "Omoi(Feat.初音ミク)",
+    "composer": "Omoi",
+    "pitch": "3옥 솔",
+    "tj_num": "90289",
+    "ky_num": "XXX"
+  },
+  {
+    "id": 756,
+    "title": "できっこないを やらなくちゃ(日産自動車 'セレナ' CM)",
+    "artist": "サンボマスター",
+    "composer": "山口隆",
+    "pitch": "2옥 시",
+    "tj_num": "90286",
+    "ky_num": "XXX"
   }
 ]
