@@ -1,6 +1,6 @@
 # 최고음 X 곡 채우기 보고서
 
-- 채움 누계(캐시 found): 42곡
+- 채움 누계(캐시 found): 45곡
 - 여전히 X: 266곡 (출처에서 못 찾음·불확실·상한 초과)
 - 규칙: 메인 보컬 멜로디 최고음만, 진성·가성 중 높은 쪽, vocal-range.com 확인값 또는 서로 다른 신뢰 출처 2곳 이상 일치값(사람이 정리한 출처 포함)만
 
@@ -50,3 +50,6 @@
 | 751 | クリスマスイブ | 2옥 라# | https://vocal-range.com/archives/post-8475.html |
 | 752 | 恋の前ならえ | 3옥 레 | https://vocal-range.com/archives/22802384.html |
 | 753 | 怪盗 | 2옥 시 | https://vocal-range.com/archives/post-4785.html |
+| 754 | バブル - Bubble | 3옥 도# | https://atwiki.jp/ https://syosetu.com/ |
+| 755 | 君が飛び降りるのなら | 3옥 솔 | https://atwiki.jp/ https://entertainment-holic.com/ |
+| 756 | できっこないを やらなくちゃ(日産自動車 'セレナ' CM) | 2옥 시 | https://vocal-range.com/ https://atwiki.jp/ |

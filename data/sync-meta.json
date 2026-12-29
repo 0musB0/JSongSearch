@@ -1,34 +1,34 @@
 {
-  "lastSyncedAt": "2026-12-24T01:05:59.901Z",
+  "lastSyncedAt": "2026-12-29T01:05:00.946Z",
   "lastSyncStatus": "success",
-  "totalSongs": 753,
+  "totalSongs": 756,
   "newlyAddedCount": 3,
   "newlyAddedSongs": [
     {
-      "id": 751,
-      "title": "クリスマスイブ",
-      "artist": "優里",
-      "composer": "優里",
-      "pitch": "2옥 라#",
-      "tj_num": "90285",
+      "id": 754,
+      "title": "バブル - Bubble",
+      "artist": "tuki.",
+      "composer": "TUKI.",
+      "pitch": "3옥 도#",
+      "tj_num": "90293",
       "ky_num": "XXX"
     },
     {
-      "id": 752,
-      "title": "恋の前ならえ",
-      "artist": "Official髭男dism",
-      "composer": "藤原聡",
-      "pitch": "3옥 레",
-      "tj_num": "90283",
+      "id": 755,
+      "title": "君が飛び降りるのなら",
+      "artist": "Omoi(Feat.初音ミク)",
+      "composer": "Omoi",
+      "pitch": "3옥 솔",
+      "tj_num": "90289",
       "ky_num": "XXX"
     },
     {
-      "id": 753,
-      "title": "怪盗",
-      "artist": "back number",
-      "composer": "清水依与吏",
+      "id": 756,
+      "title": "できっこないを やらなくちゃ(日産自動車 'セレナ' CM)",
+      "artist": "サンボマスター",
+      "composer": "山口隆",
       "pitch": "2옥 시",
-      "tj_num": "90249",
+      "tj_num": "90286",
       "ky_num": "XXX"
     }
   ],
