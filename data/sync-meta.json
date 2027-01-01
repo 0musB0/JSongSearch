@@ -1,34 +1,25 @@
 {
-  "lastSyncedAt": "2026-12-29T01:05:00.946Z",
+  "lastSyncedAt": "2027-01-01T01:58:32.797Z",
   "lastSyncStatus": "success",
-  "totalSongs": 756,
-  "newlyAddedCount": 3,
+  "totalSongs": 758,
+  "newlyAddedCount": 2,
   "newlyAddedSongs": [
     {
-      "id": 754,
-      "title": "バブル - Bubble",
-      "artist": "tuki.",
-      "composer": "TUKI.",
-      "pitch": "3옥 도#",
-      "tj_num": "90293",
+      "id": 757,
+      "title": "シンデレラ",
+      "artist": "Mrs. GREEN APPLE",
+      "composer": "大森元貴",
+      "pitch": "3옥 미",
+      "tj_num": "90300",
       "ky_num": "XXX"
     },
     {
-      "id": 755,
-      "title": "君が飛び降りるのなら",
-      "artist": "Omoi(Feat.初音ミク)",
-      "composer": "Omoi",
-      "pitch": "3옥 솔",
-      "tj_num": "90289",
-      "ky_num": "XXX"
-    },
-    {
-      "id": 756,
-      "title": "できっこないを やらなくちゃ(日産自動車 'セレナ' CM)",
-      "artist": "サンボマスター",
-      "composer": "山口隆",
-      "pitch": "2옥 시",
-      "tj_num": "90286",
+      "id": 758,
+      "title": "マーシャル・マキシマイザー",
+      "artist": "柊マグネタイト(Feat.可不)",
+      "composer": "柊マグネタイト",
+      "pitch": "3옥 파",
+      "tj_num": "90295",
       "ky_num": "XXX"
     }
   ],

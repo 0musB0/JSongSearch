@@ -6802,5 +6802,23 @@
     "pitch": "2옥 시",
     "tj_num": "90286",
     "ky_num": "XXX"
+  },
+  {
+    "id": 757,
+    "title": "シンデレラ",
+    "artist": "Mrs. GREEN APPLE",
+    "composer": "大森元貴",
+    "pitch": "3옥 미",
+    "tj_num": "90300",
+    "ky_num": "XXX"
+  },
+  {
+    "id": 758,
+    "title": "マーシャル・マキシマイザー",
+    "artist": "柊マグネタイト(Feat.可不)",
+    "composer": "柊マグネタイト",
+    "pitch": "3옥 파",
+    "tj_num": "90295",
+    "ky_num": "XXX"
   }
 ]
